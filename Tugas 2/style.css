@@ -1,0 +1,80 @@
+/* Bagian Header */
+.header {
+    margin: 10px 15px;
+    padding: 5px 0;
+    background: #F5EFE6; /* putih krem */
+    border-radius: 15px;
+}
+
+.header h1 {
+    color: #6D94C5; /* biru tua lembut biar kontras */
+    text-align: center;
+    font-family: sans-serif;
+}
+
+/* Container utama dengan grid */
+.container {
+    margin: 10px 15px;
+    padding: 10px;
+    background: #E8DFCA; /* beige */
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 12px;
+    row-gap: 12px;
+    border-radius: 15px;
+}
+
+/* Sidebar */
+.sidebar {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    background: #6D94C5; /* biru tua */
+    grid-column: 1 / span 3;
+    border-radius: 10px;
+}
+
+.sidebar li {
+    margin: 10px 0;
+    background: #CBDCEB; /* biru muda */
+    padding: 10px;
+    color: #333;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+/* Konten utama */
+.content {
+    margin: 10px 0;
+    padding: 10px;
+    background: #CBDCEB; /* biru muda */
+    grid-column: 4 / span 9;
+    border-radius: 10px;
+}
+
+.content img {
+    display: block;
+    margin: auto;
+    width: 30%;
+}
+
+.content .text {
+    color: #333;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* Footer */
+.footer {
+    margin: 10px 15px;
+    padding: 5px 0;
+    background: #6D94C5; /* biru tua */
+    border: 1px solid #333;
+    border-radius: 8px;
+}
+
+.footer h3 {
+    color: #F5EFE6; /* putih krem */
+    text-align: center;
+    font-family: monospace;
+}

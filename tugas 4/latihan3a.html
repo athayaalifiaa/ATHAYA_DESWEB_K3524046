@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Transisi CSS</title>
+<style>
+.box {
+  width: 200px;
+  height: 200px;
+  background-color: red;
+  margin: 50px auto;
+  transition: all 0.5s ease;
+}
+
+@media screen and (max-width: 600px) {
+  .box {
+    width: 100px;
+    height: 100px;
+    background-color: green;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="box"></div>
+</body>
+</html>

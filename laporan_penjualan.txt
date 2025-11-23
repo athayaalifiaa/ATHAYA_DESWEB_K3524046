@@ -1,0 +1,7 @@
+=== LAPORAN PENJUALAN ===
+
+Total Transaksi: 1
+Total Pendapatan: Rp 30000
+
+Detail Transaksi:
+1. 2025-11-17 - Beras x2 = Rp 30000

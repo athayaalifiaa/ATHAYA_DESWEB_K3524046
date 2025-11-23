@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dark Mode</title>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background-color: #f5f5f5;
+            transition: background-color 0.3s, color 0.3s;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        label {
+            display: block;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .switch {
+            background-color: #ccc;
+            margin: 0 auto;
+            border-radius: 2em;
+            width: 60px;
+            height: 30px;
+            padding: 3px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 3px;
+            left: 3px;
+            right: 0;
+            bottom: 0;
+            width: 24px;
+            height: 24px;
+            background-color: #ccc;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 0;
+            width: 0;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+            transform: translateX(30px);
+        }
+
+        input:focus + .slider {
+            box-shadow: 0 0 1px #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .tulisan {
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        .tulisan h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .tulisan h3 {
+            font-size: 1.2em;
+            font-weight: 400;
+            color: #666;
+        }
+
+        /* Dark Mode Styles */
+        body.dark {
+            background-color: #1a1a1a;
+            color: white;
+        }
+
+        body.dark .switch {
+            background-color: #4a4a4a;
+        }
+
+        body.dark .slider {
+            background-color: #2196F3;
+        }
+
+        body.dark .tulisan h3 {
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="label">
+        <h2>Dark Mode</h2>
+        <label class="switch">
+            <input type="checkbox" id="darkModeToggle" onchange="ubahTema(event)">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="tulisan">
+        <h1>Universitas Sebelas Maret</h1>
+        <h3>Pendidikan Teknik Informatika dan Komputer</h3>
+    </div>
+
+    <script>
+        // Cek localStorage saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', function() {
+            const darkMode = localStorage.getItem('darkMode');
+            const toggle = document.getElementById('darkModeToggle');
+            
+            if (darkMode === 'enabled') {
+                document.body.classList.add('dark');
+                toggle.checked = true;
+            }
+        });
+
+        // Fungsi untuk mengubah tema
+        function ubahTema(event) {
+            const body = document.body;
+            
+            if (event.target.checked) {
+                // Aktifkan dark mode
+                body.classList.add('dark');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                // Nonaktifkan dark mode
+                body.classList.remove('dark');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+    </script>
+</body>
+</html>

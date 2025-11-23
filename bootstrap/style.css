@@ -1,0 +1,21 @@
+body {
+    background-color: #e0e0e0;
+}
+
+.main-container {
+    background-color: white;
+    border: 8px solid black;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.content-box {
+    background-color: #d3d3d3;
+}
+
+.label-box {
+    background-color: white;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
+}

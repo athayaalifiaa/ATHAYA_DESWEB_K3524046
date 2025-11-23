@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Accordion</title>
+    
+    <link rel="stylesheet" type="text/css" href="bahan/jquery-ui.min.css">
+    <script type="text/javascript" src="asset/jquery/jquery-3.5.1.min.js"></script>
+    <script type="text/javascript" src="asset/jquery-ui/jquery-ui.min.js"></script>
+</head>
+
+<body>
+    <button id="bukaDialog">Klik Saya !</button>
+    <div id="dialog" title="Hello World">
+        Halo, Salam kenal !
+    </div>
+    
+    <script type="text/javascript">
+        $(function(){
+            $('#dialog').dialog({ autoOpen: false });
+            $('#bukaDialog').click(function(){
+                $('#dialog').dialog("open");
+            });
+        });
+    </script>
+</body>
+</html>

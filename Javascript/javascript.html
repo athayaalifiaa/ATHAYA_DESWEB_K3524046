@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My test page</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0059a3;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ff9500;
+            padding: 40px;
+            min-height: 100vh;
+        }
+        h1 {
+            color: #0059a3;
+            font-size: 48px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        img {
+            display: block;
+            margin: 30px auto;
+            width: 300px;
+            cursor: pointer;
+        }
+        .description {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        .description strong {
+            font-weight: bold;
+        }
+        ul {
+            margin: 10px 0 20px 20px;
+            padding: 0;
+        }
+        li {
+            color: #333;
+            margin: 5px 0;
+        }
+        a {
+            color: #0059a3;
+            text-decoration: underline;
+        }
+        button {
+            background-color: white;
+            border: 1px solid #333;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mozilla is cool</h1>
+        
+        <img src="https://www.mozilla.org/media/img/firefox/logos/logo-quantum.9c5e96634f92.png" 
+             alt="Firefox Logo" id="myImage">
+        
+        <div class="description">
+            <p><strong>At Mozilla, we're a global community of</strong></p>
+            <ul>
+                <li><strong>technologists</strong></li>
+                <li><strong>thinkers</strong></li>
+                <li><strong>builders</strong></li>
+            </ul>
+            
+            <p>
+                working together to keep the Internet alive and accessible, so people 
+                worldwide can be informed contributors and creators of the Web. We 
+                believe this act of human collaboration across an open platform is 
+                essential to individual growth and our collective future.
+            </p>
+            
+            <p>
+                Read the <a href="https://www.mozilla.org/about/manifesto/" target="_blank">Mozilla Manifesto</a> 
+                to learn even more about the values and principles that guide the pursuit of our mission.
+            </p>
+            
+            <button id="changeUserBtn">Change user</button>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        const myHeading = document.querySelector('h1');
+        
+        const myImage = document.getElementById('myImage');
+        
+        const firefoxLogo = 'https://www.mozilla.org/media/img/firefox/logos/logo-quantum.9c5e96634f92.png';
+        const chromeLogo = 'https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%28February_2022%29.svg';
+
+        myImage.onclick = function() {
+            const mySrc = myImage.getAttribute('src');
+            if(mySrc === firefoxLogo) {
+                myImage.setAttribute('src', chromeLogo);
+            } else {
+                myImage.setAttribute('src', firefoxLogo);
+            }
+        };
+
+        const myButton = document.getElementById('changeUserBtn');
+
+        function setUserName() {
+            const myName = prompt('Please enter your name.');
+            if(!myName) {
+                setUserName();
+            } else {
+                localStorage.setItem('name', myName);
+                myHeading.textContent = 'Mozilla is cool, ' + myName;
+            }
+        }
+
+        if(!localStorage.getItem('name')) {
+            setUserName();
+        } else {
+            const storedName = localStorage.getItem('name');
+            myHeading.textContent = 'Mozilla is cool, ' + storedName;
+        }
+
+        myButton.onclick = function() {
+            setUserName();
+        };
+    </script>
+</body>
+</html>

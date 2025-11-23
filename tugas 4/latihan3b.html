@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan 3b - Animasi Transisi CSS</title>
+<style>
+.box {
+  width: 200px;
+  height: 200px;
+  background-color: red;
+  margin: 100px auto;
+  transition: all 0.5s ease;
+}
+
+@media screen and (orientation: landscape) {
+  .box {
+    border-radius: 50%;
+    background-color: blue;
+    animation: spin 2s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+</style>
+</head>
+<body>
+  <div class="box"></div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+body {
+    padding: 0;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar Styling */
+.navbar {
+    background: #5cb85c;
+}
+
+.navbar-brand,
+.nav-link {
+    color: #fff !important;
+}
+
+.nav-link:hover {
+    color: #ddd !important;
+}
+
+/* Header Styling */
+.header {
+    background-image: url('images/header-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.description {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+}
+
+.description h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.description p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* Features Section */
+.features {
+    margin: 50px 0;
+}
+
+.feature-title {
+    color: #5cb85c;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.img-fluid {
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+/* Footer Styling */
+.page-footer {
+    background-color: #222;
+    color: #ccc;
+    padding: 40px 0 20px;
+}
+
+.page-footer h6 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.footer-copyright {
+    background-color: #1a1a1a;
+    padding: 15px 0;
+    margin-top: 30px;
+}

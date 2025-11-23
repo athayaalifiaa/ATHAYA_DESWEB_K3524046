@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>jQuery</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: white;
+        }
+
+        center {
+            text-align: center;
+            padding: 40px;
+            border: 2px solid #000;
+            background: white;
+            min-width: 400px;
+        }
+
+        h1#jam {
+            font-size: 36px;
+            margin: 20px 0;
+            color: #000;
+            font-weight: bold;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #000;
+            margin: 20px 0;
+        }
+
+        button#start {
+            padding: 10px 20px;
+            font-size: 14px;
+            background: #ddd;
+            color: #000;
+            border: 1px solid #999;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button#start:hover {
+            background: #ccc;
+        }
+
+        button#start:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <h1 id="jam">Placeholder Jam</h1>
+        <hr>
+        <button id="start">START/STOP</button>
+    </center>
+
+    <script>
+        $(document).ready(function() {
+            let interval = null;
+            let isRunning = false;
+
+            function updateClock() {
+                const now = new Date();
+                
+                const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+                const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
+                                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                
+                const dayName = days[now.getDay()];
+                const day = now.getDate();
+                const month = months[now.getMonth()];
+                const year = now.getFullYear();
+                
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const seconds = String(now.getSeconds()).padStart(2, '0');
+                
+                const dateStr = `${dayName}, ${day} ${month} ${year}`;
+                const timeStr = `${hours}:${minutes}:${seconds}`;
+                
+                $('#jam').html(`${dateStr}<br>${timeStr}`);
+            }
+
+            $('#start').click(function() {
+                if (!isRunning) {
+                    updateClock();
+                    interval = setInterval(updateClock, 1000);
+                    isRunning = true;
+                } else {
+                    clearInterval(interval);
+                    $('#jam').html('Placeholder Jam');
+                    isRunning = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
